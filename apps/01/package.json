@@ -5,5 +5,8 @@
   "scripts": {
     "start": "tsx src/index.ts",
     "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@aoc/utils": "workspace:*"
   }
 }

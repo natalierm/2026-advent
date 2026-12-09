@@ -195,9 +195,15 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
-  apps/01: {}
+  apps/01:
+    dependencies:
+      '@aoc/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
 
   apps/02: {}
+
+  packages/utils: {}
 
 packages:
 

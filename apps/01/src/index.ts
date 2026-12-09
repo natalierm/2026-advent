@@ -1,4 +1,5 @@
 import { readFile } from "fs/promises";
+import { timed } from "@aoc/utils";
 
 async function IdFrequency(fileOfIds: string): Promise<[number, number][]> {
   const result: number[] = [];
@@ -41,13 +42,6 @@ async function part01(file: string): Promise<number> {
 async function part02(file: string): Promise<number> {
   const commonIds = await IdFrequency(file);
   return productOfIds(commonIds.slice(-3));
-}
-
-async function timed(label: string, fn: () => Promise<number>) {
-  const start = performance.now();
-  const result = await fn();
-  const duration = performance.now() - start;
-  console.log(`${label}: ${result} (${duration.toFixed(3)}ms)`);
 }
 
 const main = async () => {
