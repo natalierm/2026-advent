@@ -1,4 +1,5 @@
-**/data/
+**/data/*
+!apps/*/data/test.txt
 node_modules
 
 # Vim swap files

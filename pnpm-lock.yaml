@@ -195,6 +195,10 @@ importers:
         specifier: ^7.0.2
         version: 7.0.2
 
+  apps/01: {}
+
+  apps/02: {}
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':
