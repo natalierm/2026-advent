@@ -1,10 +1,10 @@
-import { timed } from "@aoc/utils";
+import { timed, ExpectedResult, timedLoadedChecked, timedLoaded } from "@aoc/utils";
 import { pathToFileURL } from "url";   // put this with the other imports
 import { readFile } from "fs/promises";
 
-class ExpectedResult {
-  constructor(public filename: string, public output: number) { }
-}
+//class ExpectedResult {
+//  constructor(public filename: string, public output: number) { }
+//}
 
 const testCases1 = [
   new ExpectedResult("data/test1-1.txt", 1),
@@ -78,11 +78,11 @@ function getSquarePositions(topCorner: Location, sideLength: number): Location[]
 }
 
 
-async function part02(filename: string): Promise<number> {
+async function part02(mapString: string): Promise<number> {
   let result = 0;
-  const mapString = await readFile(filename, "utf-8");
+  //  const mapString = await readFile(filename, "utf-8");
   const treeMap = mapString.trim().split(/\r?\n/);
-  console.log(`Array Size: ${treeMap.length}, ${treeMap[0].length}`);
+  //console.log(`Array Size: ${treeMap.length}, ${treeMap[0].length}`);
 
   for (let southerly = 0; southerly < treeMap.length; southerly++) {
     for (let easterly = 0; easterly < treeMap[southerly].length; easterly++) {
@@ -112,14 +112,9 @@ async function main() {
   }
   const result1 = await timed(`Result for data/input.txt`, () => part01("data/input.txt"));
 
-  for (const testCase of testCases2) {
-    const result = await timed(`Result for ${testCase.filename}`, () => part02(testCase.filename));
-    if (result !== testCase.output) {
-      console.log(`^ failed. Expected ${testCase.output} and got ${result}`);
-    }
-  }
+  await timedLoadedChecked(`Test for second star`, testCases2, part02);
 
-  const result2 = await timed(`Result 2 for data/input.txt`, () => part02("data/input.txt"));
+  const result2 = await timedLoaded(`Result 2 for data/input.txt`, "data/input.txt", part02);
 }
 
 
