@@ -55,9 +55,18 @@ function mergeCodes(cmd: string, barcodeSegment: string): string {
   return mergedCmd + cmd.slice(mergedCmd.length);
 }
 
-function part01GetMinInstructions(fileContents: string): number {
+function prepFileContents01(fileContents: string): string[] {
+  return fileContents.trim().split(/\r?\n/);
+}
+function prepFileContents02(fileContents: string): string[] {
+  let result: string[] = [];
+  result.push(fileContents.trim().split(/\r?\n/).join(""));
+  return result;
+}
+
+function part0XGetMinInstructions(fileContents: string, prep: (fileContents: string) => string[]): number {
   let result = 0;
-  const barcodes = fileContents.trim().split(/\r?\n/);
+  const barcodes = prep(fileContents);//fileContents.trim().split(/\r?\n/);
 
   for (let barcode of barcodes) {
     let i = 1;
@@ -88,10 +97,14 @@ function part01GetMinInstructions(fileContents: string): number {
 
 async function main() {
 
-  const result1 = await timedLoaded(`Result for data/test.txt`, "data/test.txt", part01GetMinInstructions);
-  const result2 = await timedLoaded(`Result for data/input.txt`, "data/input.txt", part01GetMinInstructions);
+  const result1 = await timedLoaded(`Result for data/test.txt`, "data/test.txt", (fileContents: string) => part0XGetMinInstructions(fileContents, prepFileContents01));
+
+  const result2 = await timedLoaded(`Result for data/input.txt`, "data/input.txt", (fileContents: string) => part0XGetMinInstructions(fileContents, prepFileContents01));
 
   //  const result2 = await timed(`Result for data/input.txt`, () => part01GetMinInstructions("data/input.txt"));
+  const result3 = await timedLoaded(`Result for data/test2.txt`, "data/test2.txt", (fileContents: string) => part0XGetMinInstructions(fileContents, prepFileContents02));
+
+  const result4 = await timedLoaded(`Result for data/input.txt`, "data/input.txt", (fileContents: string) => part0XGetMinInstructions(fileContents, prepFileContents02));
 
 }
 
