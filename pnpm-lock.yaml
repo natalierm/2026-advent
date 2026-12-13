@@ -222,6 +222,12 @@ importers:
         specifier: workspace:*
         version: link:../../packages/utils
 
+  apps/05:
+    dependencies:
+      '@aoc/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
+
   packages/utils: {}
 
 packages:
