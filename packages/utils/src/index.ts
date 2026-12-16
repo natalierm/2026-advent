@@ -1,18 +1,24 @@
 import { readFile } from "fs/promises";
 
-export async function timed<T>(label: string, fn: () => T | Promise<T>): Promise<T> {
-  const start = performance.now();
-  const result = await fn();
-  const duration = performance.now() - start;
-  console.log(`${label}: ${result} (${duration.toFixed(3)}ms)`);
+export async function timed<T>(label: string, fn: () => T | Promise<T>, once: boolean = true): Promise<T> {
+  const iterations = once ? 1 : 5;
+  let avg = 0;
+  let result!: T;
+  for (let i = 0; i < iterations; i++) {
+    const start = performance.now();
+    result = await fn();
+    const duration = performance.now() - start;
+    avg = avg + (duration - avg) / (i + 1);
+  }
+  console.log(`${label}: ${result} (${avg.toFixed(3)}ms)`);
   return result;
 }
 
 
-export async function timedLoaded<T>(label: string, filename: string, fn: (input: string) => T | Promise<T>): Promise<T> {
+export async function timedLoaded<T>(label: string, filename: string, fn: (input: string) => T | Promise<T>, once: boolean = true): Promise<T> {
   const fileContents = await readFile(filename, "utf-8");
 
-  return timed(label, () => fn(fileContents));
+  return timed(label, () => fn(fileContents), once);
 }
 
 export class ExpectedResult<T> {
